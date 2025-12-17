@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Skill Roadmap AI</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#121212">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+</head>
+
+<body>
+
+    <!-- App Container -->
+    <div id="app">
+
+        <!-- Header -->
+        <header class="app-header">
+            <h1 id="header-title">Skill Roadmap</h1>
+            <div id="user-info" style="display:none; align-items:center; gap:10px;">
+                <span id="user-name" style="font-size:0.8rem; color:var(--primary-color)"></span>
+                <button id="logout-btn" class="icon-btn" title="Logout"><span
+                        class="material-icons">logout</span></button>
+            </div>
+            <div id="api-status-indicator" class="offline" title="API Key Missing"></div>
+            <button id="settings-btn" class="icon-btn"><span class="material-icons">settings</span></button>
+        </header>
+
+        <!-- Main Content Area -->
+        <main id="main-content">
+
+            <!-- View: Login -->
+            <section id="view-login" class="view active"
+                style="display:flex; flex-direction:column; justify-content:center; align-items:center; text-align:center;">
+                <img src="icon.png" alt="Logo"
+                    style="width:80px; margin-bottom:1rem; border-radius:15px; box-shadow:0 0 15px var(--primary-color);">
+                <h2 style="margin-bottom:0.5rem">Welcome Back</h2>
+                <p style="color:gray; margin-bottom:2rem">Sign in to sync your roadmaps</p>
+                <button id="google-login-btn" class="primary-btn"
+                    style="background: white; color: black; display:flex; align-items:center; gap:10px;">
+                    <img src="https://www.gstatic.com/firebasejs/ui/2.0.0/images/auth/google.svg" width="20">
+                    Sign in with Google
+                </button>
+                <button id="guest-login-btn" class="secondary-btn"
+                    style="margin-top:1rem; border:none; color:gray; font-size:0.9rem;">
+                    Skip for now (Guest Mode)
+                </button>
+            </section>
+
+            <!-- View: Home -->
+            <section id="view-home" class="view">
+                <h2 class="section-title">Choose a Skill</h2>
+                <div class="category-grid">
+                    <div class="card category-card" data-skill="Cyber Security">
+                        <span class="material-icons icon">security</span>
+                        <h3>Cyber Security</h3>
+                    </div>
+                    <div class="card category-card" data-skill="Web Development">
+                        <span class="material-icons icon">code</span>
+                        <h3>Web Development</h3>
+                    </div>
+                    <div class="card category-card" data-skill="Python">
+                        <span class="material-icons icon">terminal</span>
+                        <h3>Python</h3>
+                    </div>
+                    <div class="card category-card" data-skill="Artificial Intelligence">
+                        <span class="material-icons icon">psychology</span>
+                        <h3>Artificial Intelligence</h3>
+                    </div>
+                    <div class="card category-card" data-skill="Android Development">
+                        <span class="material-icons icon">android</span>
+                        <h3>Android Development</h3>
+                    </div>
+                </div>
+
+                <h2 class="section-title">Custom Roadmap</h2>
+                <div class="chat-input-container">
+                    <input type="text" id="custom-skill-input" placeholder="Enter any skill (e.g. Docker)...">
+                    <button id="custom-skill-btn">Go</button>
+                </div>
+
+                <div class="saved-roadmaps-link">
+                    <button id="view-saved-btn" class="secondary-btn">View Saved Roadmaps</button>
+                </div>
+            </section>
+
+            <!-- View: Roadmap Display -->
+            <section id="view-roadmap" class="view">
+                <button class="back-btn"><span class="material-icons">arrow_back</span> Back</button>
+                <h2 id="roadmap-title">Loading...</h2>
+                <div id="roadmap-content" class="roadmap-container">
+                    <!-- Content injected via JS -->
+                    <div class="loader">Generating Roadmap...<br><small>This may take a few seconds</small></div>
+                </div>
+                <button id="save-roadmap-btn" class="fab"><span class="material-icons">save</span></button>
+            </section>
+
+            <!-- View: Saved Roadmaps -->
+            <section id="view-saved" class="view">
+                <button class="back-btn"><span class="material-icons">arrow_back</span> Back</button>
+                <h2>Saved Roadmaps</h2>
+                <div id="saved-list" class="list-container">
+                    <!-- List of saved roadmaps -->
+                </div>
+            </section>
+
+            <!-- View: Settings (API Key) -->
+            <section id="view-settings" class="view">
+                <button class="back-btn"><span class="material-icons">arrow_back</span> Back</button>
+                <h2>Settings</h2>
+                <div class="form-group">
+                    <label for="api-key-input">OpenAI API Key</label>
+                    <input type="password" id="api-key-input" placeholder="sk-...">
+                    <p class="hint">Required for AI generation. Stored locally on your device.</p>
+                </div>
+                <button id="save-settings-btn" class="primary-btn">Save Key</button>
+
+                <hr>
+                <div class="app-info">
+                    <p>Skill Roadmap v1.0</p>
+                    <p>Offline Ready</p>
+                </div>
+            </section>
+
+        </main>
+
+        <!-- Toast Notification -->
+        <div id="toast" class="hidden">Notification</div>
+    </div>
+
+    <script type="module" src="js/app.js"></script>
+    <script>
+        // Register Service Worker
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('service-worker.js')
+                    .then(registration => console.log('SW registered'))
+                    .catch(err => console.log('SW registration failed: ', err));
+            });
+        }
+    </script>
+</body>
+
+</html>
